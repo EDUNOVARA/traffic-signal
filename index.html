@@ -1,4 +1,82 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Signal System</title>
+
+<style>
+body {
+    background: #e8f0f5;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    color: #222;
+}
+
+.signal {
+    background: #222;
+    width: 120px;
+    padding: 15px;
+    margin: 30px auto;
+    border-radius: 20px;
+}
+
+.light {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #555;
+    margin: 12px auto;
+}
+
+.red.active {
+    background: red;
+    box-shadow: 0 0 25px red;
+}
+
+.yellow.active {
+    background: yellow;
+    box-shadow: 0 0 25px yellow;
+}
+
+.green.active {
+    background: lime;
+    box-shadow: 0 0 25px lime;
+}
+
+#status {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#timer {
+    color: blue;
+    font-size: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚦 My Traffic Signal</h1>
+
+<div class="signal">
+    <div class="light red" id="red"></div>
+    <div class="light yellow" id="yellow"></div>
+    <div class="light green" id="green"></div>
+</div>
+
+<h2 id="status">STOP</h2>
+
+<h3>Time Remaining</h3>
+<h2><span id="timer">60</span> Seconds</h2>
+
+<script>
 let lights = ["red", "green", "yellow"];
 
 let index = 0;
@@ -42,3 +120,7 @@ setInterval(function() {
     }
 
 }, 1000);
+</script>
+
+</body>
+</html>
