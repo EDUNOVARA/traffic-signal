@@ -1,23 +1,14 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Traffic Signal System</title>
-
+<title>Traffic Signal</title>
 <style>
 body {
     background: #e8f0f5;
-    font-family: Arial;
     text-align: center;
-    padding: 20px;
+    font-family: Arial;
 }
-
-h1 {
-    color: #222;
-}
-
 .signal {
     background: #222;
     width: 120px;
@@ -25,7 +16,6 @@ h1 {
     margin: 30px auto;
     border-radius: 20px;
 }
-
 .light {
     width: 80px;
     height: 80px;
@@ -33,92 +23,53 @@ h1 {
     background: #555;
     margin: 12px auto;
 }
-
-.red.active {
-    background: red;
-    box-shadow: 0 0 25px red;
-}
-
-.yellow.active {
-    background: yellow;
-    box-shadow: 0 0 25px yellow;
-}
-
-.green.active {
-    background: lime;
-    box-shadow: 0 0 25px lime;
-}
-
-#status {
-    font-size: 30px;
-    font-weight: bold;
-}
-
-#timer {
-    color: blue;
-    font-size: 35px;
-}
+.red.active { background: red; box-shadow: 0 0 25px red; }
+.yellow.active { background: yellow; box-shadow: 0 0 25px yellow; }
+.green.active { background: lime; box-shadow: 0 0 25px lime; }
+#status { font-size: 30px; }
 </style>
 </head>
-
 <body>
 
 <h1>🚦 My Traffic Signal</h1>
 
 <div class="signal">
-    <div class="light red" id="red"></div>
-    <div class="light yellow" id="yellow"></div>
-    <div class="light green" id="green"></div>
+<div class="light red" id="red"></div>
+<div class="light yellow" id="yellow"></div>
+<div class="light green" id="green"></div>
 </div>
 
 <h2 id="status">STOP</h2>
-
-<h3>Time Remaining</h3>
-<h2><span id="timer">60</span> Seconds</h2>
+<h3>Time Remaining: <span id="timer">60</span> Seconds</h3>
 
 <script>
 let lights = ["red", "green", "yellow"];
-
 let index = 0;
 let count = 60;
 
 function changeLight() {
-
     document.querySelectorAll(".light").forEach(light => {
         light.classList.remove("active");
     });
 
-    document.getElementById(lights[index])
-        .classList.add("active");
+    document.getElementById(lights[index]).classList.add("active");
 
-    if (lights[index] === "red") {
-        document.getElementById("status").innerText = "STOP";
-    }
-    else if (lights[index] === "green") {
-        document.getElementById("status").innerText = "GO";
-    }
-    else {
-        document.getElementById("status").innerText = "WAIT";
-    }
+    document.getElementById("status").innerText =
+        lights[index] === "red" ? "STOP" :
+        lights[index] === "green" ? "GO" : "WAIT";
 }
 
 changeLight();
 
 setInterval(function() {
-
     count--;
-
     document.getElementById("timer").innerText = count;
 
     if (count <= 0) {
-
         index = (index + 1) % lights.length;
-
         count = 60;
-
         changeLight();
     }
-
 }, 1000);
 </script>
 
