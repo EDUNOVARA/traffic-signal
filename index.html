@@ -1,0 +1,44 @@
+
+let lights = ["red", "green", "yellow"];
+
+let index = 0;
+let count = 60;
+
+function changeLight() {
+
+    document.querySelectorAll(".light").forEach(light => {
+        light.classList.remove("active");
+    });
+
+    document.getElementById(lights[index])
+        .classList.add("active");
+
+    if (lights[index] === "red") {
+        document.getElementById("status").innerText = "STOP";
+    }
+    else if (lights[index] === "green") {
+        document.getElementById("status").innerText = "GO";
+    }
+    else {
+        document.getElementById("status").innerText = "WAIT";
+    }
+}
+
+changeLight();
+
+setInterval(function() {
+
+    count--;
+
+    document.getElementById("timer").innerText = count;
+
+    if (count <= 0) {
+
+        index = (index + 1) % lights.length;
+
+        count = 60;
+
+        changeLight();
+    }
+
+}, 1000);
